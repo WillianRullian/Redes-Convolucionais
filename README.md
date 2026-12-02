@@ -11,7 +11,7 @@ Classificação binária de imagens faciais (`0 = Masculino`, `1 = Feminino`) no
 
 Desenvolvido inicialmente durante a **Residência de Software TIC 36** (**RESTIC36** — Trilha de Ciência de Dados, realizada pelo **CEPEDI** com coordenação da **SOFTEX** e apoio do **MCTI**), este projeto continua sendo mantido e atualizado com foco em reprodutibilidade, código modular em Python, validação sem vazamento de dados e portabilidade para execução local ou em nuvem.
 
-Os fundamentos metodológicos originais estão documentados no [Relatório Técnico (ABNT)](docs/Relatorio_Tecnico_ABNT_Detalhado.pdf).
+Os fundamentos metodológicos originais estão documentados no [Relatório Técnico](docs/Relatorio_Tecnico.pdf).
 
 ## Arquitetura do Projeto
 
@@ -117,7 +117,7 @@ ruff format --check src tests scripts
 pytest -v
 ```
 
-- [Relatório Técnico (ABNT)](docs/Relatorio_Tecnico_ABNT_Detalhado.pdf)
+- [Relatório Técnico](docs/Relatorio_Tecnico.pdf)
 - [Guia de Dados (CUFS)](data/README.md)
 - [Guia de Deploy em VM](deploy/vm/README.md)
 - [Histórico de Versões (`CHANGELOG.md`)](CHANGELOG.md)

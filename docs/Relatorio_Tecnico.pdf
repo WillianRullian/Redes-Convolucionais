@@ -127,8 +127,8 @@ endobj
 endobj
 17 0 obj
 <<
-/Author (Maick Vieira Alves; Willian Rullian Ferreira dos Anjos) /CreationDate (D:20261202012052-03'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261202012052-03'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (Relat\363rio T\351cnico ABNT - Resid\352ncia de Software TIC 36 \(RESTIC36\)) /Title (Classifica\347\343o Bin\341ria de Imagens Faciais com Redes Neurais Convolucionais no Dataset CUHK Face Sketch Database \(CUFS\)) /Trapped /False
+/Author (Maick Vieira Alves; Willian Rullian Ferreira dos Anjos) /CreationDate (D:20261202012532-03'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261202012532-03'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (Relat\363rio T\351cnico - Resid\352ncia de Software TIC 36 \(RESTIC36\)) /Title (Classifica\347\343o Bin\341ria de Imagens Faciais com Redes Neurais Convolucionais no Dataset CUHK Face Sketch Database \(CUFS\)) /Trapped /False
 >>
 endobj
 18 0 obj
@@ -219,20 +219,20 @@ xref
 0000002289 00000 n 
 0000002495 00000 n 
 0000002565 00000 n 
-0000003063 00000 n 
-0000003176 00000 n 
-0000003951 00000 n 
-0000005614 00000 n 
-0000006630 00000 n 
-0000009267 00000 n 
-0000012090 00000 n 
-0000014331 00000 n 
-0000017383 00000 n 
-0000018779 00000 n 
+0000003058 00000 n 
+0000003171 00000 n 
+0000003946 00000 n 
+0000005609 00000 n 
+0000006625 00000 n 
+0000009262 00000 n 
+0000012085 00000 n 
+0000014326 00000 n 
+0000017378 00000 n 
+0000018774 00000 n 
 trailer
 <<
 /ID 
-[<521fb91b699de7aaa73c178981a48f42><521fb91b699de7aaa73c178981a48f42>]
+[<6aaf9b75d4a21cf1abca5a7162249678><6aaf9b75d4a21cf1abca5a7162249678>]
 % ReportLab generated PDF document -- digest (opensource)
 
 /Info 17 0 R
@@ -240,5 +240,5 @@ trailer
 /Size 28
 >>
 startxref
-19827
+19822
 %%EOF

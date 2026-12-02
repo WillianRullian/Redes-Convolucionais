@@ -771,7 +771,7 @@ def generate_report(output_path: Path) -> Path:
             "no Dataset CUHK Face Sketch Database (CUFS)"
         ),
         author="Maick Vieira Alves; Willian Rullian Ferreira dos Anjos",
-        subject="Relatório Técnico ABNT - Residência de Software TIC 36 (RESTIC36)",
+        subject="Relatório Técnico - Residência de Software TIC 36 (RESTIC36)",
     )
     story = _build_story(styles)
     doc.multiBuild(story)
@@ -786,7 +786,7 @@ def main() -> int:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("docs/Relatorio_Tecnico_ABNT_Detalhado.pdf"),
+        default=Path("docs/Relatorio_Tecnico.pdf"),
         help="Caminho de saída do arquivo PDF.",
     )
     args = parser.parse_args()
