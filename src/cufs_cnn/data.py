@@ -79,7 +79,9 @@ def load_labels(labels_path: Path) -> pd.DataFrame:
 
     invalid_labels = set(df["label"].unique()) - {0, 1}
     if invalid_labels:
-        raise ValueError(f"Rótulos inválidos encontrados: {sorted(invalid_labels)}. Esperado 0 ou 1.")
+        raise ValueError(
+            f"Rótulos inválidos encontrados: {sorted(invalid_labels)}. Esperado 0 ou 1."
+        )
     return df
 
 
@@ -155,7 +157,7 @@ def generate_labels_from_filenames(photos_dir: Path, output_csv: Path) -> pd.Dat
 
 
 def preprocess_image(image_path: Path, target_size: tuple[int, int] = (250, 200)) -> np.ndarray:
-    """Carrega imagem em RGB, redimensiona para ``(altura, largura)`` e normaliza para ``[0, 1]``."""
+    """Carrega imagem em RGB, redimensiona para ``(altura, largura)`` e normaliza em ``[0, 1]``."""
     height, width = target_size
     with Image.open(image_path) as img:
         rgb_img = img.convert("RGB")
@@ -263,9 +265,7 @@ def prepare_datasets(config: DataConfig) -> DatasetSplits:
     else:
         train_df_balanced = train_df
 
-    X_train, y_train = _load_images_from_df(
-        train_df_balanced, config.photos_dir, config.image_size
-    )
+    X_train, y_train = _load_images_from_df(train_df_balanced, config.photos_dir, config.image_size)
     X_val, y_val = _load_images_from_df(val_df, config.photos_dir, config.image_size)
     X_test, y_test = _load_images_from_df(test_df, config.photos_dir, config.image_size)
 

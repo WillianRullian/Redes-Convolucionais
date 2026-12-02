@@ -127,9 +127,7 @@ def save_metrics(
     """Salva métricas de avaliação e histórico de treino em JSON."""
     payload: dict[str, Any] = result.to_dict()
     if history_dict is not None:
-        payload["history"] = {
-            k: [float(v) for v in values] for k, values in history_dict.items()
-        }
+        payload["history"] = {k: [float(v) for v in values] for k, values in history_dict.items()}
 
     target = Path(output_path)
     target.parent.mkdir(parents=True, exist_ok=True)

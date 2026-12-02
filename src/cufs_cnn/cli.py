@@ -225,9 +225,7 @@ def _cmd_train(args: argparse.Namespace) -> int:
     print(f"Modelo salvo em: {result['model_path']}")
     print(f"Métricas salvas em: {result['metrics_path']}")
     print(f"ROC-AUC (teste): {eval_res.roc_auc}")
-    print(
-        f"Threshold ótimo ({eval_res.threshold_source}): {eval_res.optimal_threshold:.4f}"
-    )
+    print(f"Threshold ótimo ({eval_res.threshold_source}): {eval_res.optimal_threshold:.4f}")
     print(f"Acurácia (teste): {eval_res.accuracy:.4f}")
     print("\nRelatório de Classificação (Teste):")
     print(eval_res.classification_report_text)

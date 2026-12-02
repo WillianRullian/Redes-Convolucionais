@@ -106,9 +106,7 @@ def run_training_pipeline(
                     splits.train_df_balanced,
                     title="Distribuição do Conjunto de Treino Balanceado",
                     save_path=(
-                        plots_dir / "class_distribution_train_balanced.png"
-                        if save_plots
-                        else None
+                        plots_dir / "class_distribution_train_balanced.png" if save_plots else None
                     ),
                     show=show_plots,
                 ),

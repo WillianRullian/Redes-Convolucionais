@@ -24,7 +24,7 @@ def launch_labeler(
     except ImportError as exc:
         raise RuntimeError(
             "ipywidgets e IPython são necessários para rotulação interativa. "
-            "Instale com `pip install -e \".[notebook]\"`."
+            'Instale com `pip install -e ".[notebook]"`.'
         ) from exc
 
     photos_root = Path(photos_dir)
@@ -60,9 +60,7 @@ def launch_labeler(
             output.clear_output(wait=True)
             idx = state["index"]
             if idx >= len(pending):
-                print(
-                    f"Rotulação concluída! {len(label_map)}/{len(file_list)} imagens rotuladas."
-                )
+                print(f"Rotulação concluída! {len(label_map)}/{len(file_list)} imagens rotuladas.")
                 return
             filename = pending[idx]
             img_path = photos_root / filename
