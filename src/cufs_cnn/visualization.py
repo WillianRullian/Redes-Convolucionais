@@ -19,9 +19,16 @@ from cufs_cnn.evaluation import EvaluationResult
 def _configure_backend(show: bool) -> Any:
     """Seleciona backend ``Agg`` em execução headless para evitar falhas sem display."""
     current = matplotlib.get_backend().lower()
-    if not show and "inline" not in current and "agg" not in current:
+    if not show and "inline" not in current and current != "agg":
         matplotlib.use("Agg", force=True)
     import matplotlib.pyplot as plt
+
+    if (
+        not show
+        and "inline" not in plt.get_backend().lower()
+        and plt.get_backend().lower() != "agg"
+    ):
+        plt.switch_backend("Agg")
 
     return plt
 

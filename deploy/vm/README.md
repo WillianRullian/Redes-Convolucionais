@@ -6,8 +6,9 @@ Este guia descreve como subir o projeto em uma máquina virtual (AWS EC2, GCP Co
 
 ## Opção A: VM com Docker Compose (Recomendada)
 
-1. Copie `.env.example` para `.env` e defina um `JUPYTER_TOKEN` forte:
+1. Crie o diretório de artefatos (evita permissões de `root` em bind mounts no Linux), copie `.env.example` para `.env` e defina um `JUPYTER_TOKEN` forte (se omitido, o container gera um token aleatório e exibe nos logs):
    ```bash
+   mkdir -p artifacts data/raw
    cp .env.example .env
    ```
 2. Suba o serviço Jupyter na VM:

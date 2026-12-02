@@ -63,6 +63,24 @@ def test_cli_synthetic_train_evaluate_and_predict(
 
     sample_img = next((out_dir / "synthetic_data" / "photos").glob("*.jpg"))
     _ = capsys.readouterr()
+    rc_eval = main(
+        [
+            "evaluate",
+            "--model-path",
+            str(out_dir / "model.keras"),
+            "--photos-dir",
+            str(out_dir / "synthetic_data" / "photos"),
+            "--labels-path",
+            str(out_dir / "synthetic_data" / "labels.csv"),
+            "--output-dir",
+            str(out_dir),
+            "--no-plots",
+        ]
+    )
+    assert rc_eval == 0
+    assert (out_dir / "evaluation_metrics.json").exists()
+
+    _ = capsys.readouterr()
     rc_pred = main(
         [
             "predict",

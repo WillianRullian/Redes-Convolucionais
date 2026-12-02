@@ -64,6 +64,23 @@ def test_preprocess_image_shape_and_range(synthetic_cufs: tuple[Path, Path]) -> 
     assert float(arr.min()) >= 0.0
     assert float(arr.max()) <= 1.0
 
+    gray = preprocess_image(sample, target_size=(64, 48), channels=1)
+    assert gray.shape == (64, 48, 1)
+
+
+def test_prepare_datasets_rejects_duplicate_filenames(
+    synthetic_cufs: tuple[Path, Path],
+    tmp_path: Path,
+) -> None:
+    photos_dir, labels_path = synthetic_cufs
+    df = pd.read_csv(labels_path)
+    dup_csv = tmp_path / "dup_labels.csv"
+    pd.concat([df, df.iloc[[0]]], ignore_index=True).to_csv(dup_csv, index=False)
+
+    cfg = DataConfig(photos_dir=photos_dir, labels_path=dup_csv, image_height=64, image_width=48)
+    with pytest.raises(ValueError, match="duplicados"):
+        prepare_datasets(cfg)
+
 
 def test_prepare_datasets_prevents_train_val_test_leakage(
     synthetic_cufs: tuple[Path, Path],

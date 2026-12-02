@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-import matplotlib.pyplot as plt
 import pandas as pd
 from PIL import Image
 
@@ -19,6 +18,7 @@ def launch_labeler(
 ) -> Any:
     """Exibe interface interativa em Jupyter para rotular imagens (0=Masculino, 1=Feminino)."""
     try:
+        import matplotlib.pyplot as plt
         from IPython.display import display
         from ipywidgets import Button, HBox, Output, VBox
     except ImportError as exc:

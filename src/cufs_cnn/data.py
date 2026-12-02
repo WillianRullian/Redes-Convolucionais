@@ -156,14 +156,21 @@ def generate_labels_from_filenames(photos_dir: Path, output_csv: Path) -> pd.Dat
     return df
 
 
-def preprocess_image(image_path: Path, target_size: tuple[int, int] = (250, 200)) -> np.ndarray:
-    """Carrega imagem em RGB, redimensiona para ``(altura, largura)`` e normaliza em ``[0, 1]``."""
+def preprocess_image(
+    image_path: Path,
+    target_size: tuple[int, int] = (250, 200),
+    channels: int = 3,
+) -> np.ndarray:
+    """Carrega imagem, redimensiona para ``(altura, largura)`` e normaliza em ``[0, 1]``."""
     height, width = target_size
+    mode = "L" if channels == 1 else "RGB"
     with Image.open(image_path) as img:
-        rgb_img = img.convert("RGB")
+        converted = img.convert(mode)
         # PIL.Image.resize recebe (largura, altura), inverso do shape NumPy (altura, largura).
-        resized = rgb_img.resize((width, height), Image.Resampling.BILINEAR)
+        resized = converted.resize((width, height), Image.Resampling.BILINEAR)
         arr = np.asarray(resized, dtype=np.float32) / 255.0
+    if channels == 1 and arr.ndim == 2:
+        arr = np.expand_dims(arr, axis=-1)
     return arr
 
 
@@ -224,10 +231,15 @@ def _load_images_from_df(
     df: pd.DataFrame,
     photos_dir: Path,
     target_size: tuple[int, int],
+    channels: int = 3,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Carrega e empilha todas as imagens referenciadas por um DataFrame."""
     images = [
-        preprocess_image(photos_dir / str(row.filename), target_size=target_size)
+        preprocess_image(
+            photos_dir / str(row.filename),
+            target_size=target_size,
+            channels=channels,
+        )
         for row in df.itertuples(index=False)
     ]
     X = np.stack(images, axis=0)
@@ -238,6 +250,12 @@ def _load_images_from_df(
 def prepare_datasets(config: DataConfig) -> DatasetSplits:
     """Prepara splits sem vazamento de dados (oversampling restrito ao treino)."""
     report = validate_dataset(config.photos_dir, config.labels_path)
+    if report.duplicate_filenames:
+        preview = ", ".join(report.duplicate_filenames[:5])
+        raise ValueError(
+            f"{len(report.duplicate_filenames)} nomes de arquivos duplicados em "
+            f"{config.labels_path}: {preview}"
+        )
     if report.missing_files:
         preview = ", ".join(report.missing_files[:5])
         raise FileNotFoundError(
@@ -265,9 +283,15 @@ def prepare_datasets(config: DataConfig) -> DatasetSplits:
     else:
         train_df_balanced = train_df
 
-    X_train, y_train = _load_images_from_df(train_df_balanced, config.photos_dir, config.image_size)
-    X_val, y_val = _load_images_from_df(val_df, config.photos_dir, config.image_size)
-    X_test, y_test = _load_images_from_df(test_df, config.photos_dir, config.image_size)
+    X_train, y_train = _load_images_from_df(
+        train_df_balanced, config.photos_dir, config.image_size, config.channels
+    )
+    X_val, y_val = _load_images_from_df(
+        val_df, config.photos_dir, config.image_size, config.channels
+    )
+    X_test, y_test = _load_images_from_df(
+        test_df, config.photos_dir, config.image_size, config.channels
+    )
 
     return DatasetSplits(
         X_train=X_train,

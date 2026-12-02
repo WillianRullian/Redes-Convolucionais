@@ -211,11 +211,28 @@ def _resolve_threshold(model_path: Path, explicit_threshold: float | None) -> fl
     return 0.5
 
 
+def _resolve_input_spec(
+    model: Any,
+    explicit_target_size: tuple[int, int] | None,
+) -> tuple[tuple[int, int], int]:
+    """Infere ``(altura, largura)`` e ``channels`` a partir do modelo quando omitidos."""
+    input_shape = getattr(model, "input_shape", None)
+    channels = 3
+    inferred_size = (250, 200)
+    if isinstance(input_shape, tuple) and len(input_shape) == 4:
+        _, h, w, c = input_shape
+        if isinstance(h, int) and isinstance(w, int) and h > 0 and w > 0:
+            inferred_size = (h, w)
+        if isinstance(c, int) and c in (1, 3):
+            channels = c
+    return explicit_target_size or inferred_size, channels
+
+
 def predict_image(
     model_path: Path,
     image_path: Path,
     threshold: float | None = None,
-    target_size: tuple[int, int] = (250, 200),
+    target_size: tuple[int, int] | None = None,
 ) -> dict[str, Any]:
     """Executa inferência para uma única imagem facial."""
     img_path = Path(image_path)
@@ -224,7 +241,8 @@ def predict_image(
 
     used_threshold = _resolve_threshold(model_path, threshold)
     model = load_model(model_path)
-    arr = preprocess_image(img_path, target_size=target_size)
+    resolved_size, channels = _resolve_input_spec(model, target_size)
+    arr = preprocess_image(img_path, target_size=resolved_size, channels=channels)
     batch = np.expand_dims(arr, axis=0)
     prob_female = float(model.predict(batch, verbose=0).ravel()[0])
     predicted_label = int(prob_female >= used_threshold)

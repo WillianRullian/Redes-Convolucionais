@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN useradd --create-home --shell /bin/bash appuser
 WORKDIR /app
 
-COPY pyproject.toml requirements.txt ./
+COPY pyproject.toml README.md requirements.txt ./
 COPY src ./src
 
 RUN pip install --upgrade pip && \
@@ -30,4 +30,4 @@ USER appuser
 
 EXPOSE 8888
 
-CMD ["sh", "-c", "jupyter lab --ip=0.0.0.0 --port=${JUPYTER_PORT:-8888} --no-browser --ServerApp.root_dir=/app --IdentityProvider.token=${JUPYTER_TOKEN:-cufs-vm-token}"]
+CMD ["sh", "-c", "TOKEN=\"${JUPYTER_TOKEN:-}\"; if [ -z \"$TOKEN\" ]; then TOKEN=$(python -c 'import secrets; print(secrets.token_urlsafe(24))'); echo \"Generated JUPYTER_TOKEN=$TOKEN\"; fi; exec jupyter lab --ip=0.0.0.0 --port=${JUPYTER_PORT:-8888} --no-browser --ServerApp.root_dir=/app --IdentityProvider.token=\"$TOKEN\""]
