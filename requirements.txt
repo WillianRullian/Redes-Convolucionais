@@ -1,0 +1,8 @@
+# Dependências principais de execução (alinhadas ao pyproject.toml)
+numpy>=1.26
+pandas>=2.1
+pillow>=10.0
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+tensorflow>=2.16

@@ -1,0 +1,38 @@
+# Ambientes virtuais Python
+.venv/
+venv/
+ENV/
+env/
+
+# Caches e artefatos de build Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Ferramentas de teste e lint
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Dados brutos locais e artefatos gerados
+artifacts/
+data/raw/
+.tmp_smoke/
+
+# Credenciais e variáveis de ambiente
+.env
+kaggle.json
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Sistema operacional / IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
