@@ -50,8 +50,12 @@ dev = [
     "ruff>=0.6",
     "nbformat>=5.10",
 ]
+docs = [
+    "reportlab>=4.0",
+    "pypdf>=4.0",
+]
 all = [
-    "cufs-cnn[notebook,kaggle,dev]",
+    "cufs-cnn[notebook,kaggle,dev,docs]",
 ]
 
 [project.scripts]
