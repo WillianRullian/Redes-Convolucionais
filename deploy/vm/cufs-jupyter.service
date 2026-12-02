@@ -1,0 +1,19 @@
+[Unit]
+Description=CUFS CNN Jupyter Lab Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/Redes-Convolucionais
+Environment=JUPYTER_PORT=8888
+Environment=JUPYTER_HOST=127.0.0.1
+Environment=JUPYTER_TOKEN=substitua-por-um-token-forte
+Environment=TF_CPP_MIN_LOG_LEVEL=2
+ExecStart=/opt/Redes-Convolucionais/.venv/bin/jupyter lab --ip=${JUPYTER_HOST} --port=${JUPYTER_PORT} --no-browser --ServerApp.root_dir=/opt/Redes-Convolucionais --IdentityProvider.token=${JUPYTER_TOKEN}
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
